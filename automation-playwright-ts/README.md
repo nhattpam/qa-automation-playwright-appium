@@ -1,5 +1,7 @@
 # Web UI & API Automation – Playwright + Cucumber + TypeScript
 
+[![Playwright tests](https://github.com/nhattpam/qa-automation-playwright-appium/actions/workflows/playwright-tests.yml/badge.svg)](https://github.com/nhattpam/qa-automation-playwright-appium/actions/workflows/playwright-tests.yml)
+
 BDD test suite for the [SauceDemo](https://www.saucedemo.com) web shop (UI) and the
 [DummyJSON](https://dummyjson.com) REST API, plus network-mocking examples on
 [demo.playwright.dev/api-mocking](https://demo.playwright.dev/api-mocking).
@@ -91,6 +93,13 @@ public Playwright demo app is used:
 
 **Failures are debuggable.** Every browser scenario records a Playwright trace; on failure the trace is
 saved and a screenshot is attached to the HTML report.
+
+## CI
+
+GitHub Actions (`.github/workflows/playwright-tests.yml`) runs the type check and the full suite on every
+push and pull request that touches this folder, weekly on Mondays (the test sites are public and can
+change), and on demand with an optional tag expression. The HTML report, screenshots and traces are
+uploaded as a build artifact on every run, pass or fail.
 
 ## Tags
 

@@ -1,0 +1,55 @@
+name: Playwright tests
+
+on:
+  push:
+    branches: [main]
+    paths: ['automation-playwright-ts/**', '.github/workflows/playwright-tests.yml']
+  pull_request:
+    paths: ['automation-playwright-ts/**', '.github/workflows/playwright-tests.yml']
+  schedule:
+    - cron: '0 1 * * 1' # Mondays 01:00 UTC – catches changes on the public test sites
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Cucumber tag expression (empty = all)'
+        required: false
+        default: ''
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: automation-playwright-ts
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: automation-playwright-ts/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run tests
+        env:
+          TAGS: ${{ github.event.inputs.tags }}
+        run: |
+          if [ -n "$TAGS" ]; then npm test -- --tags "$TAGS"; else npm test; fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report-${{ github.run_number }}
+          path: automation-playwright-ts/reports/
+          retention-days: 14

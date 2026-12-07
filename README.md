@@ -1,5 +1,7 @@
 # QA Automation Projects (Web, Mobile & API)
 
+[![Playwright tests](https://github.com/nhattpam/qa-automation-playwright-appium/actions/workflows/playwright-tests.yml/badge.svg)](https://github.com/nhattpam/qa-automation-playwright-appium/actions/workflows/playwright-tests.yml)
+
 Test automation samples in TypeScript covering **Web UI**, **API** and **Mobile UI**, written in BDD style
 (Cucumber) with the Page Object Model. Each project lives in its own folder with its own dependencies.
 
