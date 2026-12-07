@@ -1,6 +1,6 @@
 import { When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import { CustomWorld } from '../../../support/world';
+import { CustomWorld } from '../../../../support/world';
 
 Then('the cart should contain {string}', async function (this: CustomWorld, productName: string) {
   await this.cartPage.assertContains(productName);

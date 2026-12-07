@@ -1,5 +1,5 @@
 import { Then } from '@cucumber/cucumber';
-import { CustomWorld } from '../../../support/world';
+import { CustomWorld } from '../../../../support/world';
 import { InventoryPage } from '../../../../pages/inventory/InventoryPage';
 
 Then(

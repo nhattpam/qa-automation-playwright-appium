@@ -1,5 +1,5 @@
 import { Then } from '@cucumber/cucumber';
-import { CustomWorld } from '../../../support/world';
+import { CustomWorld } from '../../../../support/world';
 import { CartPage } from '../../../../pages/cart/CartPage';
 
 Then('the cart title should be visible', async function (this: CustomWorld) {

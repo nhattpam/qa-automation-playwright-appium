@@ -1,6 +1,6 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import { CustomWorld } from '../../../support/world';
+import { CustomWorld } from '../../../../support/world';
 import { LoginPage } from '../../../../pages/authentication/LoginPage';
 
 Then('I should see the SauceDemo logo', async function (this: CustomWorld) {

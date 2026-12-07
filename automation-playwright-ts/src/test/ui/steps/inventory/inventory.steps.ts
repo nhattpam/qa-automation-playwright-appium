@@ -1,6 +1,6 @@
 import { When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import { CustomWorld } from '../../../support/world';
+import { CustomWorld } from '../../../../support/world';
 
 
 Then('the inventory list should be visible', async function (this: CustomWorld) {

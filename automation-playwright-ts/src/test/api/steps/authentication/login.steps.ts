@@ -1,21 +1,7 @@
-import { Given, Then } from '@cucumber/cucumber';
-import { expect } from '@playwright/test';
+import { When } from '@cucumber/cucumber';
 import { AuthAPI } from '../../../../api/AuthAPI';
-import { ApiWorld } from '../../../support/world.api';
+import { CustomWorld } from '../../../../support/world';
 
-const authAPI = new AuthAPI();
-
-Given('I loginn with username {string} and password {string}', async function (this: ApiWorld, username: string, password: string) {
- this.response = await authAPI.login(username, password);
-  const body = await this.response.json();
-
-  expect(this.response.status()).toBe(200);
-  expect(body.accessToken).toBeTruthy();
-
-  // Lưu token vào world
-  this.accessToken = body.accessToken;
-});
-Then('the response should contain a token', async function (this: ApiWorld) {
-  const body = await this.response?.json();
-  expect(body.token).toBeTruthy();
+When('I log in via API with username {string} and password {string}', async function (this: CustomWorld, username: string, password: string) {
+  this.response = await new AuthAPI(this.api).login(username, password);
 });

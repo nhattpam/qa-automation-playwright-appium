@@ -1,10 +1,9 @@
-import { authContext } from "../test/support/hooks.api";
+import { APIRequestContext } from '@playwright/test';
 
 export class AuthAPI {
-  async login(username: string, password: string) {
-    return await authContext.post('/auth/login', {
-      data: { username, password },
-      headers: { 'Content-Type': 'application/json' }
-    });
+  constructor(private readonly api: APIRequestContext) {}
+
+  login(username: string, password: string) {
+    return this.api.post('/auth/login', { data: { username, password } });
   }
 }

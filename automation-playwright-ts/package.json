@@ -1,25 +1,27 @@
 {
   "name": "automation-playwright-ts",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
-    "test:api": "cucumber-js src/test/api/features/**/*.feature --require-module ts-node/register --require src/test/api/steps/**/*.ts --require src/test/api/support/**/*.ts",
-    "test:ui": "cucumber-js src/test/ui/features/**/*.feature --require-module ts-node/register --require src/test/ui/steps/**/*.ts --require src/test/ui/support/**/*.ts",
-    "test:login-api": "cucumber-js src/test/api/features/authentication/login.feature --require-module ts-node/register --require src/test/api/steps/**/*.ts --require src/test/api/support/**/*.ts"
+    "test": "cucumber-js",
+    "test:ui": "cucumber-js -p ui",
+    "test:api": "cucumber-js -p api",
+    "typecheck": "tsc --noEmit"
   },
-  "keywords": [],
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "typescript",
+    "test-automation"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Web UI and API test automation with Playwright, Cucumber (BDD) and TypeScript",
   "devDependencies": {
     "@cucumber/cucumber": "^11.3.0",
     "@cucumber/pretty-formatter": "^1.0.1",
     "@playwright/test": "^1.53.1",
-    "@types/dotenv": "^6.1.1",
     "@types/node": "^24.1.0",
-    "@wdio/globals": "^9.16.2",
-    "chai": "^5.2.0",
-    "playwright": "^1.53.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
   },

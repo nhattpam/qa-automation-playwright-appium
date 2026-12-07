@@ -1,12 +1,11 @@
-import { cartContext } from "../test/support/hooks.api";
+import { APIRequestContext } from '@playwright/test';
 
 export class CartAPI {
-  async addToCart(productId: number) {
-    return await cartContext.post('/carts/add', {
-      data: {
-        userId: 1,
-        products: [{ id: productId, quantity: 1 }]
-      }
+  constructor(private readonly api: APIRequestContext) {}
+
+  addToCart(productId: number, quantity = 1, userId = 1) {
+    return this.api.post('/carts/add', {
+      data: { userId, products: [{ id: productId, quantity }] },
     });
   }
 }

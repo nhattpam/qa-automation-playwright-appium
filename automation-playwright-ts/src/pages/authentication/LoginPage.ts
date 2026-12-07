@@ -22,7 +22,7 @@ export class LoginPage {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('https://www.saucedemo.com/');
+    await this.page.goto('/');
   }
 
   async fillUsername(username: string): Promise<void> {

@@ -1,11 +1,9 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import { CustomWorld } from '../../../support/world';
+import { CustomWorld } from '../../../../support/world';
 
 
 Given('I am on the SauceDemo login page', async function (this: CustomWorld) {
-  await this.launchBrowser();
-  await this.initPages();
   await this.loginPage.goto();
 });
 
