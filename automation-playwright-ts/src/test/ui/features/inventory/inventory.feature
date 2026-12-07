@@ -1,10 +1,8 @@
-@inventory @e2e
+@inventory @e2e @authenticated
 Feature: Inventory page functionality
 
   Background:
-    Given I am on the SauceDemo login page
-    When I login with username "standard_user" and password "secret_sauce"
-    Then I should be redirected to the inventory page
+    Given I am logged in as a standard user
 
   Scenario: Inventory page loads successfully
     Then the inventory list should be visible

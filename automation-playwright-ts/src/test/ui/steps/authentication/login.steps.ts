@@ -20,3 +20,9 @@ Then('I should be redirected to the inventory page', async function (this: Custo
 Then('I should see an error message containing {string}', async function (this: CustomWorld, expected: string) {
   await this.loginPage.assertErrorContains(expected);
 });
+
+// Session comes from the @authenticated hook (storageState), so no UI login per scenario.
+Given('I am logged in as a standard user', async function (this: CustomWorld) {
+  await this.inventoryPage.goto();
+  await this.inventoryPage.assertPageLoaded();
+});

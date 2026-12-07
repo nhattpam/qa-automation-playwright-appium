@@ -1,11 +1,9 @@
-@cart @e2e
+@cart @e2e @authenticated
 Feature: Cart functionality
 
   Background:
-    Given I am on the SauceDemo login page
-    When I login with username "standard_user" and password "secret_sauce"
-    Then I should be redirected to the inventory page
-    And I add "Sauce Labs Backpack" to the cart
+    Given I am logged in as a standard user
+    When I add "Sauce Labs Backpack" to the cart
     And I click the cart icon
     Then I should be redirected to the cart page
 
