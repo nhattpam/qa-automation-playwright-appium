@@ -5,6 +5,7 @@
     "test": "cucumber-js",
     "test:ui": "cucumber-js -p ui",
     "test:api": "cucumber-js -p api",
+    "test:smoke": "cucumber-js -p smoke",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [

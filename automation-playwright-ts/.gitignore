@@ -1,29 +1,14 @@
-# Node modules
 node_modules/
-
-# Biên dịch TypeScript
 dist/
-# *.js
-*.js.map
 
-# Output của Playwright (screenshots, videos, traces)
-test-results/
-playwright-report/
-*.log
-
-# Environment files (nếu có)
-# .env
+# Local configuration and secrets
+.env
 .env.local
 
-# VSCode settings (nếu dùng)
-.vscode/
+# Test output (HTML/JSON reports, screenshots, traces)
+reports/
+test-results/
 
-# System
+.vscode/
 .DS_Store
 Thumbs.db
-
-# Coverage (nếu dùng)
-coverage/
-
-# Cucumber JSON reports (nếu xuất ra)
-*.cucumber-report.json
