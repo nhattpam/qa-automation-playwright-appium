@@ -3,13 +3,11 @@ import { expect } from '@playwright/test';
 import { CustomWorld } from '../../../support/world';
 
 Then('the cart should contain {string}', async function (this: CustomWorld, productName: string) {
-  const items = await this.cartPage.getCartItems();
-  expect(items).toContain(productName);
+  await this.cartPage.assertContains(productName);
 });
 
 Then('the cart should not contain {string}', async function (this: CustomWorld, productName: string) {
-  const items = await this.cartPage.getCartItems();
-  expect(items).not.toContain(productName);
+  await this.cartPage.assertNotContains(productName);
 });
 
 When('I remove {string} from the cart in cart page', async function (this: CustomWorld, productName: string) {

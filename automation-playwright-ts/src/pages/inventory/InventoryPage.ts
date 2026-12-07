@@ -23,9 +23,6 @@ export class InventoryPage {
     });
   }
 
-  async isLoaded(): Promise<boolean> {
-    return await this.inventoryList.isVisible();
-  }
 
   async assertPageLoaded(): Promise<void> {
     await expect(this.inventoryList).toBeVisible();
@@ -47,12 +44,13 @@ export class InventoryPage {
     await this.cartLink.click();
   }
 
-  async getCartBadgeCount(): Promise<number> {
-    if (await this.cartBadge.isVisible()) {
-      const text = await this.cartBadge.textContent();
-      return Number(text ?? '0');
+  // Web-first: retries until the badge matches, instead of reading it once.
+  async assertCartBadgeCount(expected: number): Promise<void> {
+    if (expected === 0) {
+      await expect(this.cartBadge).toBeHidden();
+    } else {
+      await expect(this.cartBadge).toHaveText(String(expected));
     }
-    return 0;
   }
 
    async assertAllProductsHaveRequiredElements(): Promise<void> {

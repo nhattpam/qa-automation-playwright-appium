@@ -4,8 +4,7 @@ import { CustomWorld } from '../../../support/world';
 
 
 Then('the inventory list should be visible', async function (this: CustomWorld) {
-  const isVisible = await this.inventoryPage.isLoaded();
-  expect(isVisible).toBe(true);
+  await this.inventoryPage.assertPageLoaded();
 });
 
 When('I add {string} to the cart', async function (this: CustomWorld, productName: string) {
@@ -17,8 +16,7 @@ When('I remove {string} from the cart', async function (this: CustomWorld, produ
 });
 
 Then('the cart badge should show {int}', async function (this: CustomWorld, expectedCount: number) {
-  const count = await this.inventoryPage.getCartBadgeCount();
-  expect(count).toBe(expectedCount);
+  await this.inventoryPage.assertCartBadgeCount(expectedCount);
 });
 
 When('I click the cart icon', async function (this: CustomWorld) {

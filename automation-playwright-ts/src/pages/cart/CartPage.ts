@@ -27,15 +27,14 @@ export class CartPage {
     await expect(this.cartTitle).toHaveText('Your Cart');
   }
 
-  async getCartItems(): Promise<string[]> {
-    const names: string[] = [];
-    const itemNames = this.page.locator('.cart_item .inventory_item_name');
-    const count = await itemNames.count();
+  // count() does not wait, so reading the list right after navigation could return [] (flaky).
+  // Web-first assertions retry until the cart has rendered.
+  async assertContains(productName: string): Promise<void> {
+    await expect(this.productItem(productName)).toBeVisible();
+  }
 
-    for (let i = 0; i < count; i++) {
-      names.push((await itemNames.nth(i).textContent())?.trim() ?? '');
-    }
-    return names;
+  async assertNotContains(productName: string): Promise<void> {
+    await expect(this.productItem(productName)).toHaveCount(0);
   }
 
   async assertCartItemStructure(): Promise<void> {
