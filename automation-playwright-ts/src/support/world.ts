@@ -4,6 +4,7 @@ import { LoginPage } from '../pages/authentication/LoginPage';
 import { InventoryPage } from '../pages/inventory/InventoryPage';
 import { CartPage } from '../pages/cart/CartPage';
 import { CheckoutPage } from '../pages/checkout/CheckoutPage';
+import { FruitsPage } from '../pages/mocking/FruitsPage';
 
 // One World per scenario. Browser scenarios get a fresh context + page from the hooks;
 // API scenarios get a fresh request context. Nothing is shared between scenarios.
@@ -21,6 +22,7 @@ export class CustomWorld extends World {
   inventoryPage!: InventoryPage;
   cartPage!: CartPage;
   checkoutPage!: CheckoutPage;
+  fruitsPage!: FruitsPage;
 
   constructor(options: IWorldOptions) {
     super(options);
@@ -37,6 +39,7 @@ export class CustomWorld extends World {
     this.inventoryPage = new InventoryPage(page);
     this.cartPage = new CartPage(page);
     this.checkoutPage = new CheckoutPage(page);
+    this.fruitsPage = new FruitsPage(page);
   }
 
   get hasPage(): boolean {
