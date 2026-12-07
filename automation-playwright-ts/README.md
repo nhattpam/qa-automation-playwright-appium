@@ -1,122 +1,103 @@
-# 🧪 SauceDemo UI & API Automation Testing
+# Web UI & API Automation – Playwright + Cucumber + TypeScript
 
-End-to-end UI testing project for [SauceDemo](https://www.saucedemo.com) and API testing for [DummyJSON] using **Playwright**, **Cucumber**, **TypeScript**, and **Page Object Model (POM)**.  
+BDD test suite for the [SauceDemo](https://www.saucedemo.com) web shop (UI) and the
+[DummyJSON](https://dummyjson.com) REST API, plus network-mocking examples on
+[demo.playwright.dev/api-mocking](https://demo.playwright.dev/api-mocking).
 
----
+| Suite | Scenarios | What it covers |
+|---|---|---|
+| UI (SauceDemo) | 27 | Login (data-driven negatives), product list, sorting, cart, checkout with totals check |
+| UI – API mocking | 4 | Full mock, modify real response, empty list, server error |
+| API (DummyJSON) | 16 | Auth + token, products, pagination, 404s, cart business rules, JSON Schema |
+| **Total** | **47** | Runs in about 15 s with 2 parallel workers |
 
-## 🧰 Tech Stack
+## Tech stack
 
-- 🎭 Playwright – browser automation
-- 🥒 Cucumber – BDD with Gherkin
-- ⌨️ TypeScript – strict typing
-- 📐 Page Object Model – reusable page abstraction
-- 🧪 Playwright assertions
-- 🔑 dotenv – environment variables management
----
+- **Playwright** (`@playwright/test`) – browser automation, API request context, network mocking, tracing
+- **Cucumber** – BDD with Gherkin, Scenario Outlines for data-driven tests
+- **TypeScript** (strict)
+- **Page Object Model** for UI, thin API client classes for REST
+- **ajv** – JSON Schema validation of API responses
 
-## 📁 Project Structure
+## Quick start
+
+```bash
+npm ci
+npx playwright install chromium
+npm test                 # everything (UI + API), 2 workers
+npm run test:ui          # browser scenarios only
+npm run test:api         # API scenarios only
+npm run test:smoke       # @smoke subset
+npm test -- --tags @checkout   # any tag expression
+npm run typecheck        # tsc --noEmit
+```
+
+No setup file is needed: every URL has a public default in `src/support/config.ts`.
+Copy `.env.example` to `.env` to override them (for example `HEADLESS=false` to watch the browser).
+
+Reports are written to `reports/`:
+- `cucumber-report.html` – open in a browser; failed scenarios include a full-page screenshot
+- `traces/<scenario>.zip` – Playwright trace of each failed scenario: `npx playwright show-trace reports/traces/<file>.zip`
+
+## Project structure
 
 ```
 src/
-├── api/                  # API endpoint classes
-│   ├── AuthAPI.ts
-│   ├── CartAPI.ts
-│   └── InventoryAPI.ts
-│
-├── pages/                # Page Object Model (UI)
-│   ├── authentication/   # LoginPage.ts
-│   ├── inventory/        # InventoryPage.ts
-│   └── cart/             # CartPage.ts
-│
-├── test/
-│   ├── api/
-│   │   ├── features/     # API feature files
-│   │   └── steps/        # API step definitions
-│   │       └── common/   # Common reusable steps
-│   ├── ui/
-│   │   ├── features/     # UI feature files
-│   │   └── steps/        # UI step definitions
-│   └── support/
-│       ├── world.ts      # UI context
-│       ├── world.api.ts  # API context
-│       ├── hooks.ts      # Shared hooks
-│       └── hooks.api.ts  # API-specific hooks
-│
-├── .env                  # Environment variables
-└── cucumber.js           # Cucumber configuration
-
+├── api/                      # REST clients (one class per resource) + JSON schemas
+│   ├── AuthAPI.ts  CartAPI.ts  InventoryAPI.ts
+│   ├── schemaValidator.ts    # ajv, loads every *.schema.json
+│   └── schemas/
+├── pages/                    # Page Objects – locators + actions + assertions per screen
+│   ├── authentication/  inventory/  cart/  checkout/
+│   └── mocking/FruitsPage.ts # page.route() helpers for the mocking demo
+├── support/
+│   ├── config.ts             # base URLs and timeouts, overridable via .env
+│   ├── world.ts              # one World per scenario: page objects or API context
+│   └── hooks.ts              # browser per worker, context per scenario, login session, failure artifacts
+└── test/
+    ├── ui/features  ui/steps
+    └── api/features api/steps
 ```
 
----
+## Design decisions
 
-## 🚀 Getting Started
+**Locators follow what the user sees.** Page objects use `getByRole`, `getByTestId` and `getByText`
+instead of CSS classes. SauceDemo marks elements with `data-test` (not the default `data-testid`), so the
+hooks call `selectors.setTestIdAttribute('data-test')`. This has to be done in code: cucumber-js does
+not read `playwright.config.ts`.
 
-### 1. Install dependencies
+**Web-first assertions, no manual reads.** The original cart check read the list with `locator.count()`,
+which does not wait, and failed intermittently when the cart had not rendered yet. Assertions now use
+`toBeVisible`, `toHaveText`, `toHaveCount`, which retry until they pass or time out.
 
-```bash
-npm install
-```
+**Log in once per worker.** `BeforeAll` logs in through the UI and keeps the `storageState` (cookies +
+localStorage) in memory. Scenarios tagged `@authenticated` start with that session instead of repeating
+the login form. The state is captured before any cart action, because SauceDemo stores the cart in
+localStorage. It is kept in memory rather than in a shared file so parallel workers cannot overwrite it.
 
-### 2. Run all UI tests or E2E tests
+**Isolation.** One browser per worker, a new browser context per scenario, a new API request context per
+API scenario. Scenarios share no state and can run in any order or in parallel.
 
-```bash
-npx cucumber-js --tags "@ui" or npx cucumber-js --tags "@e2e"
-```
-### 3. Run all API tests
+**API checks go beyond the status code.** Responses are validated against JSON Schemas, specific fields
+are asserted, and business rules are checked (cart line total = price × quantity, checkout total =
+item total + tax). Negative cases cover 400, 401 and 404 with their messages.
 
-```bash
-npx cucumber-js --tags "@api"
-```
+**Mocking shows states the backend will not produce on demand.** SauceDemo makes no API calls, so the
+public Playwright demo app is used:
+- `route.fulfill()` – full mock, the server is never called
+- `route.fetch()` + `fulfill()` – call the real API and modify the response
+- empty list and HTTP 500 – the 500 case revealed that the demo app has no error handling (blank page);
+  the scenario pins that observed behaviour
 
-### 4. Run a specific feature
+**Failures are debuggable.** Every browser scenario records a Playwright trace; on failure the trace is
+saved and a screenshot is attached to the HTML report.
 
-```bash
-npx cucumber-js src/test/ui/features/authentication/login.feature
-npx cucumber-js src/test/api/features/authentication/login.feature
+## Tags
 
-```
-
-### 5. Run tests by multiple tags
-
-```bash
-npx cucumber-js --tags "@login and @api"
-npx cucumber-js --tags "@inventory and @api"
-
-```
----
-
-## ✅ Features Covered
-
-| Feature      | Description                                  |
-|--------------|----------------------------------------------|
-| `login`      | Valid/invalid login, locked-out user         |
-| `inventory`  | Add/remove items, verify product listing     |
-| `cart`       | Cart add/remove, checkout button             |
-| `UI checks`  | Verify UI elements across pages              |
-
----
-
-## 💡 Sample Scenario
-
-```gherkin
-Scenario: Add a product to cart
-  Given I am on the SauceDemo login page
-  When I login with username "standard_user" and password "secret_sauce"
-  And I add "Sauce Labs Backpack" to the cart
-  Then the cart badge should show 1
-```
-
----
-
-## 📌 Notes
-
-- SauceDemo is a **UI-only demo site**.
-- DummyJSON is a **Fake API testing**.
-- This project is for **demo, practice, and portfolio use**.
-- Followed **Page Object Model (POM)** for clean architecture.
-
----
-
-## 📄 License
-
-Nhat Pham (https://www.linkedin.com/in/nhattpam02/)
+| Tag | Meaning |
+|---|---|
+| `@ui` / `@e2e` | Browser scenarios (UI checks / user flows) |
+| `@api` | API scenarios (no browser) |
+| `@authenticated` | Starts with the saved login session |
+| `@smoke` | Small critical-path subset |
+| `@login` `@inventory` `@cart` `@checkout` `@mocking` | Feature areas |

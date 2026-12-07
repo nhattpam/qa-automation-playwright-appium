@@ -4,28 +4,26 @@ import LoginPage from '../../pages/authentication/login.page';
 import dotenv from 'dotenv';
 import InventoryPage from '../../pages/inventory/inventoryPage';
 import CartPage from '../../pages/cart/cartPage';
-dotenv.config(); // Load biến từ .env
+dotenv.config();
 
 export class MobileWorld extends World {
-  driver!: Browser;           // Phiên test Appium
-  loginPage!: LoginPage;      // Page Object
-  inventoryPage!: InventoryPage;      // Page Object
-  cartPage!: CartPage;      // Page Object
+  driver!: Browser; // Appium session
+  loginPage!: LoginPage;
+  inventoryPage!: InventoryPage;
+  cartPage!: CartPage;
 
   constructor(options: IWorldOptions) {
     super(options);
   }
 
   /**
-   * Launch mobile app (Android or iOS) với capabilities tùy chọn.
-   * Nếu không truyền capabilities, sẽ dùng mặc định Android.
+   * Launch the mobile app with the given capabilities (Android defaults when omitted).
    */
   async launchApp(caps?: WebdriverIO.Capabilities) {
     const { androidCaps } = await import('../../configs/android.capabilities');
     const capabilities = caps ?? androidCaps;
 
     this.driver = await remote({
-        // path: '/wd/hub',
         port: 4723,
         logLevel: 'error',
         capabilities,
@@ -38,16 +36,14 @@ export class MobileWorld extends World {
 
 
   /**
-   * Kết thúc phiên Appium
+   * End the Appium session.
    */
   async closeApp() {
     if (this.driver) {
       try {
-        // Nếu muốn đảm bảo app tắt hẳn, có thể terminateApp trước
-        // await this.driver.terminateApp('com.swaglabsmobileapp');
         await this.driver.deleteSession();
       } catch (err) {
-        console.error('Lỗi khi đóng app:', err);
+        console.error('Failed to close the app session:', err);
       }
     }
   }

@@ -1,23 +1,15 @@
 {
   "name": "automation-appium-ts",
   "version": "1.0.0",
-  "description": "",
+  "description": "Android mobile UI automation for the SauceDemo app with Appium, WebdriverIO, Cucumber and TypeScript",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "cucumber-js",
     "debug": "cross-env DEBUG=cucumber:* cucumber-js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nhattpam/automation-appium-ts.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/nhattpam/automation-appium-ts/issues"
-  },
-  "homepage": "https://github.com/nhattpam/automation-appium-ts#readme",
   "devDependencies": {
     "@cucumber/cucumber": "^12.1.0",
     "@types/chai": "^5.2.2",
