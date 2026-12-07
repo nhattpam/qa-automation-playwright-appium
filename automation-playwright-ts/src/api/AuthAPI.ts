@@ -6,4 +6,10 @@ export class AuthAPI {
   login(username: string, password: string) {
     return this.api.post('/auth/login', { data: { username, password } });
   }
+
+  me(accessToken?: string) {
+    return this.api.get('/auth/me', {
+      headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+    });
+  }
 }

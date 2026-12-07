@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "required": ["id", "title", "category", "price", "stock", "rating"],
+  "properties": {
+    "id": { "type": "integer" },
+    "title": { "type": "string", "minLength": 1 },
+    "category": { "type": "string" },
+    "price": { "type": "number", "exclusiveMinimum": 0 },
+    "discountPercentage": { "type": "number", "minimum": 0, "maximum": 100 },
+    "rating": { "type": "number", "minimum": 0, "maximum": 5 },
+    "stock": { "type": "integer", "minimum": 0 },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

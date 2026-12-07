@@ -20,3 +20,14 @@ Feature: Inventory page functionality
   Scenario: Go to cart from inventory
     When I click the cart icon
     Then I should be redirected to the cart page
+
+  Scenario Outline: Sort products by <option>
+    When I sort products by "<option>"
+    Then products should be sorted by <field> <direction>
+
+    Examples:
+      | option              | field | direction |
+      | Name (A to Z)       | name  | asc       |
+      | Name (Z to A)       | name  | desc      |
+      | Price (low to high) | price | asc       |
+      | Price (high to low) | price | desc      |

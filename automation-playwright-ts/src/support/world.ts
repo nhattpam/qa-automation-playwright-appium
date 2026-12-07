@@ -3,6 +3,7 @@ import { APIRequestContext, APIResponse, BrowserContext, Page } from '@playwrigh
 import { LoginPage } from '../pages/authentication/LoginPage';
 import { InventoryPage } from '../pages/inventory/InventoryPage';
 import { CartPage } from '../pages/cart/CartPage';
+import { CheckoutPage } from '../pages/checkout/CheckoutPage';
 
 // One World per scenario. Browser scenarios get a fresh context + page from the hooks;
 // API scenarios get a fresh request context. Nothing is shared between scenarios.
@@ -19,6 +20,7 @@ export class CustomWorld extends World {
   loginPage!: LoginPage;
   inventoryPage!: InventoryPage;
   cartPage!: CartPage;
+  checkoutPage!: CheckoutPage;
 
   constructor(options: IWorldOptions) {
     super(options);
@@ -34,6 +36,7 @@ export class CustomWorld extends World {
     this.loginPage = new LoginPage(page);
     this.inventoryPage = new InventoryPage(page);
     this.cartPage = new CartPage(page);
+    this.checkoutPage = new CheckoutPage(page);
   }
 
   get hasPage(): boolean {

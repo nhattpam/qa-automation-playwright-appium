@@ -26,10 +26,6 @@ export class LoginPage {
     await this.loginButton.click();
   }
 
-  async clickLoginButton(): Promise<void> {
-    await this.loginButton.click();
-  }
-
   async assertLoginSuccess(): Promise<void> {
     await expect(this.page).toHaveURL(/inventory\.html/);
   }

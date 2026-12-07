@@ -25,3 +25,11 @@ When('I click the cart icon', async function (this: CustomWorld) {
 Then('I should be redirected to the cart page', async function (this: CustomWorld) {
   await this.cartPage.assertPageLoaded();
 });
+
+When('I sort products by {string}', async function (this: CustomWorld, option: string) {
+  await this.inventoryPage.sortBy(option);
+});
+
+Then('products should be sorted by {word} {word}', async function (this: CustomWorld, field: string, direction: string) {
+  await this.inventoryPage.assertSorted(field as 'name' | 'price', direction as 'asc' | 'desc');
+});

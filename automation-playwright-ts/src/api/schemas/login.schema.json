@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "required": ["accessToken", "refreshToken", "id", "username", "email"],
+  "properties": {
+    "accessToken": { "type": "string", "minLength": 1 },
+    "refreshToken": { "type": "string", "minLength": 1 },
+    "id": { "type": "integer" },
+    "username": { "type": "string" },
+    "email": { "type": "string" },
+    "firstName": { "type": "string" },
+    "lastName": { "type": "string" }
+  }
+}
