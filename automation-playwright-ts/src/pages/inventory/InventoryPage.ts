@@ -1,43 +1,37 @@
 import { Page, Locator, expect } from '@playwright/test';
 
 export class InventoryPage {
-  readonly page: Page;
-
-  // Static locators
   readonly inventoryList: Locator;
   readonly inventoryItems: Locator;
   readonly cartLink: Locator;
   readonly cartBadge: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
-    this.inventoryList = page.locator('.inventory_list');
-    this.inventoryItems = page.locator('.inventory_item');
-    this.cartLink = page.locator('.shopping_cart_link');
-    this.cartBadge = page.locator('.shopping_cart_badge');
+  constructor(private readonly page: Page) {
+    this.inventoryList = page.getByTestId('inventory-list');
+    this.inventoryItems = page.getByTestId('inventory-item');
+    this.cartLink = page.getByTestId('shopping-cart-link');
+    this.cartBadge = page.getByTestId('shopping-cart-badge');
   }
 
-  private productItem(productName: string): Locator {
-    return this.page.locator('.inventory_item').filter({
-      hasText: productName,
-    });
+  private product(productName: string): Locator {
+    return this.inventoryItems.filter({ hasText: productName });
   }
 
+  async goto(): Promise<void> {
+    await this.page.goto('/inventory.html');
+  }
 
   async assertPageLoaded(): Promise<void> {
+    await expect(this.page).toHaveURL(/inventory\.html/);
     await expect(this.inventoryList).toBeVisible();
   }
 
   async addProductToCart(productName: string): Promise<void> {
-    await this.productItem(productName)
-      .locator('button:has-text("Add to cart")')
-      .click();
+    await this.product(productName).getByRole('button', { name: 'Add to cart' }).click();
   }
 
   async removeProductFromCart(productName: string): Promise<void> {
-    await this.productItem(productName)
-      .locator('button:has-text("Remove")')
-      .click();
+    await this.product(productName).getByRole('button', { name: 'Remove' }).click();
   }
 
   async goToCart(): Promise<void> {
@@ -53,15 +47,13 @@ export class InventoryPage {
     }
   }
 
-   async assertAllProductsHaveRequiredElements(): Promise<void> {
-    const count = await this.inventoryItems.count();
-
-    for (let i = 0; i < count; i++) {
-      const product = this.inventoryItems.nth(i);
-      await expect(product.locator('.inventory_item_name')).toBeVisible();
-      await expect(product.locator('.inventory_item_desc')).toBeVisible();
-      await expect(product.locator('.inventory_item_price')).toBeVisible();
-      await expect(product.locator('button:has-text("Add to cart")')).toBeVisible();
+  async assertAllProductsHaveRequiredElements(): Promise<void> {
+    await expect(this.inventoryItems).not.toHaveCount(0);
+    for (const product of await this.inventoryItems.all()) {
+      await expect(product.getByTestId('inventory-item-name')).toBeVisible();
+      await expect(product.getByTestId('inventory-item-desc')).toBeVisible();
+      await expect(product.getByTestId('inventory-item-price')).toBeVisible();
+      await expect(product.getByRole('button', { name: 'Add to cart' })).toBeVisible();
     }
   }
 

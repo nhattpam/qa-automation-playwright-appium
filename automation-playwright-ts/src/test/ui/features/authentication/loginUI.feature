@@ -5,10 +5,7 @@ Feature: Login page UI
     Given I am on the SauceDemo login page
 
   Scenario: UI elements are visible on login page
-    Then I should see the SauceDemo logo
-    And I should see the username input
-    And I should see the password input
-    And I should see the login button
+    Then I should see the login form
 
   Scenario: Placeholder text is correct
     Then the username placeholder should be "Username"

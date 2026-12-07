@@ -1,18 +1,15 @@
 import { Then } from '@cucumber/cucumber';
+import { expect } from '@playwright/test';
 import { CustomWorld } from '../../../../support/world';
-import { CartPage } from '../../../../pages/cart/CartPage';
 
 Then('the cart title should be visible', async function (this: CustomWorld) {
-  const cartPage = new CartPage(this.page);
-  await cartPage.assertPageLoaded();
+  await this.cartPage.assertPageLoaded();
 });
 
 Then('the cart item should show name, price, description and quantity', async function (this: CustomWorld) {
-  const cartPage = new CartPage(this.page);
-  await cartPage.assertCartItemStructure();
+  await this.cartPage.assertCartItemStructure();
 });
 
 Then('the checkout button should be visible', async function (this: CustomWorld) {
-  const cartPage = new CartPage(this.page);
-  await cartPage.assertCheckoutButtonVisible();
+  await expect(this.cartPage.checkoutButton).toBeVisible();
 });

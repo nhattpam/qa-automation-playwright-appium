@@ -1,5 +1,4 @@
 import { When, Then } from '@cucumber/cucumber';
-import { expect } from '@playwright/test';
 import { CustomWorld } from '../../../../support/world';
 
 
@@ -24,5 +23,5 @@ When('I click the cart icon', async function (this: CustomWorld) {
 });
 
 Then('I should be redirected to the cart page', async function (this: CustomWorld) {
-  await expect(this.page).toHaveURL(/.*cart\.html/);
+  await this.cartPage.assertPageLoaded();
 });
