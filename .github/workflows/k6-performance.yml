@@ -1,0 +1,36 @@
+name: k6 performance
+
+# Manual only: load tests put real traffic on the target, so they never run on push or on a schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      test_type:
+        description: 'smoke = 1 user for 30s, load = up to 20 users for 2 min'
+        type: choice
+        options: [smoke, load]
+        default: smoke
+
+jobs:
+  k6:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 (${{ inputs.test_type }})
+        working-directory: performance-k6
+        env:
+          TEST_TYPE: ${{ inputs.test_type }}
+          K6_WEB_DASHBOARD: 'true'
+          K6_WEB_DASHBOARD_EXPORT: k6-report.html
+        run: k6 run pizza.js
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-report-${{ inputs.test_type }}
+          path: performance-k6/k6-report.html
+          if-no-files-found: warn
